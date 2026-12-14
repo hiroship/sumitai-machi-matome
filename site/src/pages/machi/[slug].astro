@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { data, getSurvey, LATEST_YEAR, fmt, fmtDate, composite } from '../../lib/data';
+
+export function getStaticPaths() {
+  return data.stations.map((st) => ({ params: { slug: st.slug }, props: { st } }));
+}
+const { st } = Astro.props as { st: (typeof data.stations)[number] };
+const latest = st.scores[LATEST_YEAR];
+const total = composite().rows.length;
+
+// 調査ごとに版を横に並べる
+const editions = [...new Set(data.surveys.map((s) => s.edition))].sort();
+const surveyIds = [...new Set(data.surveys.map((s) => s.survey_id))];
+const grid = surveyIds.map((id) => {
+  const latestS = data.surveys.filter((s) => s.survey_id === id).sort((a, b) => b.edition - a.edition)[0];
+  const cells = editions.map((ed) => {
+    const s = getSurvey(id, ed);
+    if (!s) return { text: '', note: '' };
+    const r = st.ranks.find((x) => x.survey_id === id && x.edition === ed);
+    if (!r) return s.complete !== '1' ? { text: '—', note: '未収録' } : { text: '圏外', note: `上位${s.coverage}位の公表範囲外` };
+    return { text: `${r.rank}位`, note: r.derived ? '翌年版の前年順位' : '' };
+  });
+  return { s: latestS, cells };
+});
+const desc = `${st.name}駅(${st.pref}${st.city})の住みたい街ランキングでの順位を各社横断でまとめ、合算スコアで比較します。`;
+---
+<Base title={`${st.name}駅の住みやすさ・住みたい街ランキング`} description={desc}>
+  <p class="note"><a href="/">トップ</a> › <a href="/ranking/">総合ランキング</a> › {st.name}</p>
+  <h1>{st.name}駅の住みたい街ランキングまとめ</h1>
+  <p class="note">{st.pref}{st.city}</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">{fmt(latest?.score)}</div><div class="l">{LATEST_YEAR}年 合算スコア{latest && `(${latest.rank}位 / ${total}駅)`}</div></div>
+    <div class="kpi"><div class="v">{fmt(latest?.popular_index)}</div><div class="l"><span class="badge pop">人気指数</span> アンケート型</div></div>
+    <div class="kpi"><div class="v">{fmt(latest?.demand_index)}</div><div class="l"><span class="badge dem">実需指数</span> 問い合わせ・閲覧型</div></div>
+  </div>
+
+  <h2>各社ランキングでの順位</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>調査</th><th>種類</th>{editions.map((e) => <th class="num">{e}年版</th>)}</tr></thead>
+    <tbody>
+      {grid.map((g) => (
+        <tr>
+          <td>{g.s.publisher}<br /><span class="note">{g.s.name}</span></td>
+          <td><span class={`badge ${g.s.type === '人気' ? 'pop' : 'dem'}`}>{g.s.type}</span></td>
+          {g.cells.map((c) => <td class="num" title={c.note}>{c.text}{c.note && c.text !== '圏外' && c.text !== '—' && <sup>※</sup>}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="note">※は翌年版の資料に載っている前年順位から復元した値です。空欄はその年の調査がないか、当サイトで未収録のものです。</p>
+
+  <h2>街のデータ</h2>
+  {st.stats.length ? (
+    <table><tbody>{st.stats.map((s: any) => <tr><th>{s.item}</th><td>{s.value}</td><td class="note">{s.year} / {s.source}</td></tr>)}</tbody></table>
+  ) : (
+    <p class="placeholder">人口・家賃相場・子育て支援などの公的データを準備中です(e-Stat・自治体オープンデータ)。</p>
+  )}
+
+  <h2>この街について書かれた記事・動画</h2>
+  <p class="placeholder">参照リンクとAIによる傾向の要約を準備中です。</p>
+
+  <h2>この街で部屋・家を探す <span class="pr">PR</span></h2>
+  <p class="placeholder">引越し見積もり・物件検索のリンクを掲載予定です。</p>
+
+  <h2>出典</h2>
+  <ul class="note">
+    {grid.map((g) => <li>{g.s.publisher}「{g.s.name}」{g.s.edition}年版({fmtDate(g.s.published_on)}) <a href={g.s.source_url} rel="nofollow noopener" target="_blank">出典</a></li>)}
+  </ul>
+</Base>

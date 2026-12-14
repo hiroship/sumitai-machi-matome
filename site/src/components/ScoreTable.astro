@@ -1,0 +1,30 @@
+---
+import { getStation, fmt } from '../lib/data';
+interface Props { rows: any[]; limit?: number }
+const { rows, limit } = Astro.props;
+const list = limit ? rows.slice(0, limit) : rows;
+---
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th class="num">順位</th><th>駅</th><th>所在地</th><th class="num">合算スコア</th><th></th><th class="num"><span class="badge pop">人気</span></th><th class="num"><span class="badge dem">実需</span></th><th class="num">ランクイン調査数</th></tr>
+  </thead>
+  <tbody>
+    {list.map((r) => {
+      const st = getStation(r.station_id);
+      return (
+        <tr>
+          <td class="num">{r.rank}</td>
+          <td><a href={`/machi/${st.slug}/`}>{st.name}</a></td>
+          <td class="note">{st.pref}{st.city}</td>
+          <td class="num"><b>{fmt(r.score)}</b></td>
+          <td><div class="bar"><span style={`width:${r.score}%`}></span></div></td>
+          <td class="num">{fmt(r.popular_index)}</td>
+          <td class="num">{fmt(r.demand_index)}</td>
+          <td class="num">{r.surveys_ranked}</td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>
+</div>

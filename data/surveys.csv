@@ -1,0 +1,15 @@
+survey_id,name,publisher,region,type,method,edition,published_on,coverage,complete,source_url
+suumo_sumitai,住みたい街ランキング 首都圏版,リクルート(SUUMO),首都圏,人気,Webアンケート(関東在住20〜49歳 9000人),2026,2026-02-25,30,1,https://suumo.jp/article/oyakudachi/oyaku/sumai_nyumon/data/sumimachi2026syutoken_eki/
+suumo_sumitai,住みたい街ランキング 首都圏版,リクルート(SUUMO),首都圏,人気,Webアンケート,2025,,20,1,https://www.nippon.com/ja/japan-data/h02337/
+suumo_sumitai,住みたい街ランキング 首都圏版,リクルート(SUUMO),首都圏,人気,Webアンケート,2024,,30,1,https://www.oricon.co.jp/news/2316031/full/
+homes_kari,住みたい街ランキング 借りて住みたい街 首都圏版,LIFULL HOME'S,首都圏,実需,賃貸物件の問い合わせ数(駅別・2025年1〜12月),2026,2026-02-19,50,1,https://www.homes.co.jp/cont/s_ranking/2026/
+homes_kari,住みたい街ランキング 借りて住みたい街 首都圏版,LIFULL HOME'S,首都圏,実需,賃貸物件の問い合わせ数(2026年版資料の前年順位から復元),2025,,50,0,https://www.homes.co.jp/cont/s_ranking/2026/
+homes_kai,住みたい街ランキング 買って住みたい街 首都圏版,LIFULL HOME'S,首都圏,実需,購入物件の問い合わせ数(駅別・2025年1〜12月),2026,2026-02-19,50,1,https://www.homes.co.jp/cont/s_ranking/2026/
+homes_kai,住みたい街ランキング 買って住みたい街 首都圏版,LIFULL HOME'S,首都圏,実需,購入物件の問い合わせ数(2026年版資料の前年順位から復元),2025,,50,0,https://www.homes.co.jp/cont/s_ranking/2026/
+nifty_chumoku,注目の街ランキング 関東版,ニフティ不動産,関東,実需,賃貸物件の検索・閲覧数(駅別・2025年1〜12月),2026,2026-01-30,70,1,https://prtimes.jp/main/html/rd/p/000000237.000049786.html
+nifty_chumoku,注目の街ランキング 関東版,ニフティ不動産,関東,実需,賃貸物件の検索・閲覧数(2026年版の前年順位から復元),2025,,70,0,https://prtimes.jp/main/html/rd/p/000000237.000049786.html
+eheya_sumitai,住みたい街ランキング 首都圏版(駅),大東建託(いい部屋ネット),首都圏,人気,居住者Webアンケート(52966人),2026,2026-05-13,10,1,https://prtimes.jp/main/html/rd/p/000001525.000035668.html
+eheya_sumitai,住みたい街ランキング 首都圏版(駅),大東建託(いい部屋ネット),首都圏,人気,居住者Webアンケート(2026年版の昨年順位から復元),2025,,10,0,https://prtimes.jp/main/html/rd/p/000001525.000035668.html
+suumo_sumitsuzuke,住み続けたい街ランキング 首都圏版(駅),リクルート(SUUMO),首都圏,人気,居住者Webアンケート(約25万人),2026,2026-09-01,50,0,https://news.mynavi.jp/article/20260903-4905829/
+haseko_sumitai,住みたい街ランキング 首都圏,長谷工アーベスト,首都圏,人気,Webアンケート(2766件),2025,2025-09-16,22,1,https://www.haseko.co.jp/hc/information/upload_files/20250916_4.pdf
+haseko_sumitai,住みたい街ランキング 首都圏,長谷工アーベスト,首都圏,人気,Webアンケート(2025年版の前回順位から復元),2024,,20,0,https://www.haseko.co.jp/hc/information/upload_files/20250916_4.pdf

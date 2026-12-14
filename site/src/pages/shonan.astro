@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { data, LATEST_YEAR, fmt } from '../lib/data';
+const list = data.stations.filter((s) => s.shonan).sort((a, b) => (b.scores[LATEST_YEAR]?.score ?? 0) - (a.scores[LATEST_YEAR]?.score ?? 0));
+---
+<Base title="湘南の住みたい街まとめ" description="藤沢・辻堂・鵠沼・茅ヶ崎・鎌倉の各社ランキングと合算スコア">
+  <h1>湘南の住みたい街まとめ</h1>
+  <p>藤沢、辻堂、鵠沼、茅ヶ崎、鎌倉の5駅を、各社ランキングでの評価と合算スコアで並べています。現地の写真やレポートは順次追加します。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>駅</th><th>所在地</th><th class="num">{LATEST_YEAR}年 合算スコア</th><th>ランクインした調査</th></tr></thead>
+    <tbody>
+      {list.map((s) => (
+        <tr>
+          <td><a href={`/machi/${s.slug}/`}>{s.name}</a></td>
+          <td class="note">{s.city}</td>
+          <td class="num">{fmt(s.scores[LATEST_YEAR]?.score)}</td>
+          <td class="note">{[...new Set(s.ranks.filter((r) => !r.derived).map((r) => `${r.edition}年 ${r.rank}位`))].slice(0, 4).join(' / ') || '上位圏外'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+</Base>

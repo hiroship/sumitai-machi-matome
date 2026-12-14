@@ -1,0 +1,3 @@
+# 仮公開中は検索エンジンに載せない。本公開時に Allow へ切り替える。
+User-agent: *
+Disallow: /

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import ScoreTable from '../components/ScoreTable.astro';
+import { composite, LATEST_YEAR, latestSurveys, data, getStation, fmt } from '../lib/data';
+const c = composite();
+const shonan = data.stations.filter((s) => s.shonan);
+---
+<Base>
+  <h1>住みたい街ランキングを、まとめて1つの物差しに。</h1>
+  <p>SUUMO、LIFULL HOME'S、ニフティ不動産、いい部屋ネット、長谷工アーベストなど、各社が発表する「住みたい街」ランキングを横断して整理し、独自の<b>合算スコア</b>にまとめています。アンケートで選ばれる<span class="badge pop">人気</span>と、物件の問い合わせ・閲覧数でわかる<span class="badge dem">実需</span>を分けて見られます。</p>
+
+  <h2>{LATEST_YEAR}年 合算スコア トップ10</h2>
+  <ScoreTable rows={c.rows} limit={10} />
+  <p><a href="/ranking/">総合ランキングをすべて見る →</a></p>
+
+  <h2>湘南特集</h2>
+  <div class="cards">
+    {shonan.map((s) => (
+      <a class="card" href={`/machi/${s.slug}/`}>
+        <b>{s.name}</b><br />
+        <span class="note">{s.city}</span><br />
+        合算スコア {fmt(s.scores[LATEST_YEAR]?.score)}
+      </a>
+    ))}
+  </div>
+
+  <h2>対象の調査({latestSurveys().length}件)</h2>
+  <p class="note">各調査の方式と出典は<a href="/surveys/">調査一覧</a>にまとめています。</p>
+</Base>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import ScoreTable from '../components/ScoreTable.astro';
+import { data, getSurvey, fmtDate } from '../lib/data';
+---
+<Base title="住みたい街 合算スコア 総合ランキング" description="各社の住みたい街ランキングを合算した独自スコアの一覧と計算方法">
+  <h1>住みたい街 合算スコア 総合ランキング</h1>
+  {data.composites.map((c) => (
+    <section>
+      <h2>{c.year}年{c.provisional && '(参考値)'}</h2>
+      <p class="note">
+        集計に使った調査:
+        {c.surveys.map((k, i) => {
+          const [id, ed] = k.split(':');
+          const s = getSurvey(id, ed)!;
+          return <>{i > 0 && '、'}{s.publisher}「{s.name}」{s.edition}年版</>;
+        })}
+      </p>
+      {c.provisional && <p class="note">※この年は一部の調査を翌年版の「前年順位」から復元しているため、参考値です。</p>}
+      <ScoreTable rows={c.rows} />
+    </section>
+  ))}
+
+  <h2>計算方法</h2>
+  <ol>
+    <li>各調査の上位50位を点数にします。1位50点、50位1点(51 − 順位)。51位以下と未公表は0点です。</li>
+    <li>駅ごとに点数を合計し、その年に使った調査数 × 50 で割って 0〜100 に直したものが<b>合算スコア</b>です。</li>
+    <li>アンケート型の調査だけで同じ計算をしたものを<span class="badge pop">人気指数</span>、物件の問い合わせ数・閲覧数型だけのものを<span class="badge dem">実需指数</span>としています。</li>
+    <li>街名は駅単位にそろえています。複数駅をまとめた表記(例: 東京A)は代表駅に寄せています。市区町村単位の調査はスコアに混ぜていません。</li>
+    <li>各年の集計には、その年とその前年に発表された各調査の最新版を使います。</li>
+  </ol>
+  <p class="note">調査によって公表されている順位の範囲が違います(上位10位までの調査もあります)。公表範囲は<a href="/surveys/">調査一覧</a>に載せています。計算方法は年の途中で変えません。</p>
+</Base>
