@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { data, getSurvey, LATEST_YEAR, fmt, fmtDate, composite } from '../../lib/data';
+import { data, getSurvey, LATEST_YEAR, fmt, fmtDate, composite, url } from '../../lib/data';
 
 export function getStaticPaths() {
   return data.stations.map((st) => ({ params: { slug: st.slug }, props: { st } }));
@@ -26,7 +26,7 @@ const grid = surveyIds.map((id) => {
 const desc = `${st.name}駅(${st.pref}${st.city})の住みたい街ランキングでの順位を各社横断でまとめ、合算スコアで比較します。`;
 ---
 <Base title={`${st.name}駅の住みやすさ・住みたい街ランキング`} description={desc}>
-  <p class="note"><a href="/">トップ</a> › <a href="/ranking/">総合ランキング</a> › {st.name}</p>
+  <p class="note"><a href={url("/")}>トップ</a> › <a href={url("/ranking/")}>総合ランキング</a> › {st.name}</p>
   <h1>{st.name}駅の住みたい街ランキングまとめ</h1>
   <p class="note">{st.pref}{st.city}</p>
 

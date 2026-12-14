@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { latestSurveys, topOf, fmtDate } from '../lib/data';
+import { latestSurveys, topOf, fmtDate, url } from '../lib/data';
 const list = latestSurveys();
 ---
 <Base title="対象の住みたい街ランキング一覧" description="合算スコアに使っている各社の住みたい街ランキングの方式・発表日・出典">
@@ -13,7 +13,7 @@ const list = latestSurveys();
         <span class={`badge ${s.type === '人気' ? 'pop' : 'dem'}`}>{s.type}</span>
         方式: {s.method} / 対象地域: {s.region} / 発表: {fmtDate(s.published_on)} / 当サイトで扱う範囲: 上位{s.coverage}位まで{s.complete !== '1' && '(一部のみ収録)'}
       </p>
-      <p>上位3位: {topOf(s.survey_id, s.edition, 3).map((t, i) => <>{i > 0 && '、'}{t.rank}位 <a href={`/machi/${t.st.slug}/`}>{t.st.name}</a></>)}</p>
+      <p>上位3位: {topOf(s.survey_id, s.edition, 3).map((t, i) => <>{i > 0 && '、'}{t.rank}位 <a href={url(`/machi/${t.st.slug}/`)}>{t.st.name}</a></>)}</p>
       <p class="note">出典: <a href={s.source_url} rel="nofollow noopener" target="_blank">{s.source_url}</a></p>
     </section>
   ))}

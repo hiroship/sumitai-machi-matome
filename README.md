@@ -17,7 +17,7 @@
 ```sh
 cd site
 npm install
-npm run dev     # http://localhost:4321
+npm run dev     # http://localhost:4321/sumitai-machi-matome/
 npm run build   # data/*.csv からスコアを計算して site/dist に書き出す
 ```
 
@@ -26,15 +26,15 @@ npm run build   # data/*.csv からスコアを計算して site/dist に書き�
 1. 各社の発表日に、スプレッドシートの `surveys` に版を1行、`results` に順位を追加する(`station_id` は空でよい)
 2. メニュー「住みたい街 > results の駅IDを埋める」で駅IDを補完。黄色の行は `places` に駅を足す
 3. 「合算スコアを計算」で `scores` を更新
-4. 各シートをCSVでダウンロードして `data/` を置き換え、push する(Cloudflare Pagesが自動で再ビルド)
+4. 各シートをCSVでダウンロードして `data/` を置き換え、push する(GitHub Actionsが自動で再ビルドしてGitHub Pagesに公開)
 
 自動化(GASからGitHubへ直接コミット)は次の段階で入れる予定です。
 
-## Cloudflare Pages の設定
+## GitHub Pages の設定
 
-- ビルドコマンド: `cd site && npm ci && npm run build`
-- 出力ディレクトリ: `site/dist`
-- 仮公開中は `site/public/robots.txt` と `site/src/lib/data.ts` の `NOINDEX` で検索エンジンに載せない。本公開時に切り替える。
+- main に push すると `.github/workflows/pages.yml` がビルドして公開する: https://hiroship.github.io/sumitai-machi-matome/
+- サブパスで公開するので、サイト内リンクは `site/src/lib/data.ts` の `url()` を通す
+- 仮公開中は `site/src/lib/data.ts` の `NOINDEX` で検索エンジンに載せない。本公開時に切り替える(`robots.txt` はサブパスでは効かない)
 
 ## 合算スコア
 

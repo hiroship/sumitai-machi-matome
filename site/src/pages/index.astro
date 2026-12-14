@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ScoreTable from '../components/ScoreTable.astro';
-import { composite, LATEST_YEAR, latestSurveys, data, getStation, fmt } from '../lib/data';
+import { composite, LATEST_YEAR, latestSurveys, data, getStation, fmt, url } from '../lib/data';
 const c = composite();
 const shonan = data.stations.filter((s) => s.shonan);
 ---
@@ -11,12 +11,12 @@ const shonan = data.stations.filter((s) => s.shonan);
 
   <h2>{LATEST_YEAR}年 合算スコア トップ10</h2>
   <ScoreTable rows={c.rows} limit={10} />
-  <p><a href="/ranking/">総合ランキングをすべて見る →</a></p>
+  <p><a href={url("/ranking/")}>総合ランキングをすべて見る →</a></p>
 
   <h2>湘南特集</h2>
   <div class="cards">
     {shonan.map((s) => (
-      <a class="card" href={`/machi/${s.slug}/`}>
+      <a class="card" href={url(`/machi/${s.slug}/`)}>
         <b>{s.name}</b><br />
         <span class="note">{s.city}</span><br />
         合算スコア {fmt(s.scores[LATEST_YEAR]?.score)}
@@ -25,5 +25,5 @@ const shonan = data.stations.filter((s) => s.shonan);
   </div>
 
   <h2>対象の調査({latestSurveys().length}件)</h2>
-  <p class="note">各調査の方式と出典は<a href="/surveys/">調査一覧</a>にまとめています。</p>
+  <p class="note">各調査の方式と出典は<a href={url("/surveys/")}>調査一覧</a>にまとめています。</p>
 </Base>

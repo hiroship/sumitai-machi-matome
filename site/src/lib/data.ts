@@ -36,3 +36,6 @@ export function topOf(surveyId: string, edition: number, n: number) {
 
 export const fmt = (v: number | null | undefined) => (v == null ? '—' : v.toFixed(1));
 export const fmtDate = (d: string) => (d ? d.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, dd) => `${y}年${Number(m)}月${Number(dd)}日`) : '日付未確認');
+
+// サイト内リンク。公開先のサブパス(astro.config.mjs の base)を先頭に付ける。
+export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;

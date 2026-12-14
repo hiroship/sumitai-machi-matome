@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, SITE_TAGLINE, NOINDEX } from '../lib/data';
+import { SITE_NAME, SITE_TAGLINE, NOINDEX, url } from '../lib/data';
 interface Props { title?: string; description?: string }
 const { title, description = SITE_TAGLINE } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | ${SITE_TAGLINE}`;
@@ -16,12 +16,12 @@ const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | ${SITE_TAG
   </head>
   <body>
     <header class="site-header">
-      <a class="logo" href="/">{SITE_NAME}</a>
+      <a class="logo" href={url("/")}>{SITE_NAME}</a>
       <nav>
-        <a href="/ranking/">総合ランキング</a>
-        <a href="/surveys/">調査一覧</a>
-        <a href="/shonan/">湘南特集</a>
-        <a href="/about/">出典・運営</a>
+        <a href={url("/ranking/")}>総合ランキング</a>
+        <a href={url("/surveys/")}>調査一覧</a>
+        <a href={url("/shonan/")}>湘南特集</a>
+        <a href={url("/about/")}>出典・運営</a>
       </nav>
     </header>
     <main><slot /></main>

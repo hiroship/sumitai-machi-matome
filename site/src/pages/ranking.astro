@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ScoreTable from '../components/ScoreTable.astro';
-import { data, getSurvey, fmtDate } from '../lib/data';
+import { data, getSurvey, fmtDate, url } from '../lib/data';
 ---
 <Base title="住みたい街 合算スコア 総合ランキング" description="各社の住みたい街ランキングを合算した独自スコアの一覧と計算方法">
   <h1>住みたい街 合算スコア 総合ランキング</h1>
@@ -29,5 +29,5 @@ import { data, getSurvey, fmtDate } from '../lib/data';
     <li>街名は駅単位にそろえています。複数駅をまとめた表記(例: 東京A)は代表駅に寄せています。市区町村単位の調査はスコアに混ぜていません。</li>
     <li>各年の集計には、その年とその前年に発表された各調査の最新版を使います。</li>
   </ol>
-  <p class="note">調査によって公表されている順位の範囲が違います(上位10位までの調査もあります)。公表範囲は<a href="/surveys/">調査一覧</a>に載せています。計算方法は年の途中で変えません。</p>
+  <p class="note">調査によって公表されている順位の範囲が違います(上位10位までの調査もあります)。公表範囲は<a href={url("/surveys/")}>調査一覧</a>に載せています。計算方法は年の途中で変えません。</p>
 </Base>

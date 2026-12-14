@@ -1,5 +1,5 @@
 ---
-import { getStation, fmt } from '../lib/data';
+import { getStation, fmt, url } from '../lib/data';
 interface Props { rows: any[]; limit?: number }
 const { rows, limit } = Astro.props;
 const list = limit ? rows.slice(0, limit) : rows;
@@ -15,7 +15,7 @@ const list = limit ? rows.slice(0, limit) : rows;
       return (
         <tr>
           <td class="num">{r.rank}</td>
-          <td><a href={`/machi/${st.slug}/`}>{st.name}</a></td>
+          <td><a href={url(`/machi/${st.slug}/`)}>{st.name}</a></td>
           <td class="note">{st.pref}{st.city}</td>
           <td class="num"><b>{fmt(r.score)}</b></td>
           <td><div class="bar"><span style={`width:${r.score}%`}></span></div></td>
